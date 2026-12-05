@@ -13,9 +13,10 @@
 #  jobs:
 #    build: # Name of the job to run
 #      name: Build
-#      uses: SanctumLabs/ci-workflows/.github/workflows/rustsetup.yml@main
+#      uses: SanctumLabs/ci-workflows/.github/workflows/rust.yml@main
 #      with:
-#        cache: "true"
+#        version: 1.97
+#        cache: true
 #        components: "clippy"
 
 name: Reuseable Rust workflow
@@ -23,6 +24,20 @@ name: Reuseable Rust workflow
 on:
   workflow_call:
     inputs:
+        version:
+          description: Rust Version to use
+          type: string
+          required: true
+        incremental:
+          description: Cargo incremental flag
+          type: number
+          default: 0
+          required: false
+        term-color:
+          description: Cargo term color flag
+          type: string
+          default: "always"
+          required: false
         platform:
           description: Platform to run on
           default: 'ubuntu-latest'
@@ -38,6 +53,11 @@ on:
           description: Comma-separated rustup components to install, e.g. "clippy,rustfmt".
           required: false
           default: ""
+
+env:
+  CARGO_TERM_COLOR: ${{ inputs.term-color }}
+  CARGO_INCREMENTAL: ${{ inputs.incremental }}
+  RUST_VERSION: ${{ inputs.version }}
 
 jobs:
   runner:
