@@ -1,0 +1,18 @@
+# ref: https://help.github.com/en/github/administering-a-repository/configuration-options-for-dependency-updates
+version: 2
+
+updates:
+  # Keeps the pinned actions in the workflows and the local composite action current.
+  - package-ecosystem: github-actions
+    directories:
+      - "/.github/workflows"
+      - "/.github/actions"
+    open-pull-requests-limit: 5
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "09:00"
+      timezone: "Africa/Nairobi"
+    labels:
+      - "dependencies"
+      - "github-actions"

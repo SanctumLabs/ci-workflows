@@ -1,0 +1,39 @@
+name: Set up Rust
+description: Install the pinned Rust toolchain (RUST_VERSION, set in the calling workflow) and restore the cargo cache.
+
+inputs:
+  components:
+    description: Comma-separated rustup components to install, e.g. "clippy,rustfmt".
+    required: false
+    default: ""
+  cache:
+    description: Restore and save the cargo registry and target directory.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Install Rust ${{ env.RUST_VERSION }}
+      shell: bash
+      env:
+        COMPONENTS: ${{ inputs.components }}
+      run: |
+        set -euo pipefail
+        args=(toolchain install "$RUST_VERSION" --profile minimal --no-self-update)
+        if [ -n "$COMPONENTS" ]; then
+          args+=(--component "$COMPONENTS")
+        fi
+        rustup "${args[@]}"
+        rustup default "$RUST_VERSION"
+        rustc --version
+        cargo --version
+
+    # Ref: https://github.com/Swatinem/rust-cache
+    - name: Cache cargo
+      if: inputs.cache == 'true'
+      uses: Swatinem/rust-cache@v2
+      with:
+        # Branches read the cache saved by main but don't write their own, so feature branches
+        # can't evict it.
+        save-if: ${{ github.ref == 'refs/heads/main' }}
