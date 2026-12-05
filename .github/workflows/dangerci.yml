@@ -51,7 +51,7 @@ jobs:
         run: yarn install
 
       - name: Danger CI Check
-        uses: danger/danger-js@fbcbc6a9f652227b481b28ca226cee02a820d970 # 9.1.8
+        uses: danger/danger-js@72540533c4f99bad772ba303be0eb4af6eddbdc4 # 14.1.0
         env:
           CI: true
           GITHUB_TOKEN: ${{ secrets.token }}
