@@ -1,0 +1,50 @@
+# Reusable Rust workflow
+# Usage: 
+#  name: Build # Name of your workflow
+#
+#  on:
+#    - push
+#    - pull_request
+#
+#  permissions:
+#    contents: read
+#    pull-requests: read
+#
+#  jobs:
+#    build: # Name of the job to run
+#      name: Build
+#      uses: SanctumLabs/ci-workflows/.github/workflows/rustsetup.yml@main
+#      with:
+#        cache: "true"
+#        components: "clippy"
+
+name: Reuseable Rust workflow
+
+on:
+  workflow_call:
+    inputs:
+        platform:
+          description: Platform to run on
+          default: 'ubuntu-latest'
+          type: string
+          required: false
+        cache:
+          description: whether to cache dependencies
+          default: true
+          type: boolean
+          required: false
+        components:
+          type: string
+          description: Comma-separated rustup components to install, e.g. "clippy,rustfmt".
+          required: false
+          default: ""
+
+jobs:
+  runner:
+    runs-on: ${{ inputs.platform }}
+    steps:
+      - name: Run Rust command
+        uses: SanctumLabs/ci-workflows/.github/actions/rustsetup@main
+        with:
+          components: ${{ inputs.components }}
+          cache: ${{ inputs.cache }}
