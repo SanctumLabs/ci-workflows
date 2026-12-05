@@ -62,7 +62,7 @@ jobs:
           esac
 
       - name: Set up JDK and dependency cache
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
