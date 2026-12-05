@@ -90,7 +90,7 @@ do not declare workflow permissions themselves.
 | Action | Inputs (requirement and declared default) |
 | --- | --- |
 | `.github/actions/go/action.yml` | `command` (required)<br>`go-version` (optional; default: "1.26")<br>`cache` (optional; default: "true")<br>`upload-coverage` (optional; default: "false")<br>`codacy_token` (optional)<br>`codecov_token` (optional) |
-| `.github/actions/rustsetup/action.yml` | `cache` (optional; default:"false")<br>`components` (optional; default: "") |
+| `.github/actions/rustsetup/action.yml` | `cache` (optional; default:"true")<br>`components` (optional; default: "") |
 | `.github/actions/migrate-db/action.yml` | `database_url` (required; default: "postgres://root:password@localhost:5432/test?sslmode=disable")<br>`migration_files_source` (optional; default: "file://db/migrations")<br>`golang-migrate-version` (optional; default: 4.20.1) |
 | `.github/actions/python-test/action.yml` | `packager` (optional; default: poetry)<br>`command` (required)<br>`python-version` (optional; default: "3.12")<br>`upload-coverage` (optional; default: "false")<br>`codacy_token` (optional)<br>`codecov_token` (optional) |
 | `.github/actions/setup-python-poetry/action.yml` | `python-version` (optional; default: "3.12")<br>`poetry-version` (optional; default: latest) |
