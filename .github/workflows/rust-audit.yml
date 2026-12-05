@@ -1,0 +1,38 @@
+# Reusable Rust audit workflow
+
+# Usage: 
+#  name: Audit # Name of your workflow
+#
+#  on:
+#    - push
+#    - pull_request
+#
+#  permissions:
+#    contents: read
+#    pull-requests: read
+#
+#  jobs:
+#    audit: # Name of the job to run
+#      name: Audit  
+#      uses: SanctumLabs/ci-workflows/.github/workflows/rustaudit.yml@main
+
+name: Reuseable Rust audit workflow
+
+on:
+  workflow_call:
+    inputs:
+        platform:
+          description: Platform to run on
+          default: 'ubuntu-latest'
+          type: string
+          required: false
+
+jobs:
+  runner:
+    runs-on: ${{ inputs.platform }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - run: cargo audit
