@@ -60,6 +60,9 @@ on:
       codacy_token:
         description: "Codacy Project token for uploading coverage to Codacy"
         required: false
+      codecov_token:
+        description: Codecov repository token for uploading coverage
+        required: false
 
 jobs:
   test:
@@ -97,4 +100,4 @@ jobs:
         uses: jenseng/dynamic-uses@8bc24f0360175e710da532c4d19eafdbed489a06 # v1.1.1
         with:
           uses: sanctumlabs/ci-workflows/.github/actions/python-test@main
-          with: '{ "python-version": "${{ inputs.python-version }}", "command": "${{ inputs.command }}", "packager": "${{ inputs.packager }}", "codacy_token": "${{ secrets.codacy_token }}", "upload-coverage": "${{ inputs.upload-coverage }}" }'
+          with: '{ "python-version": "${{ inputs.python-version }}", "command": "${{ inputs.command }}", "packager": "${{ inputs.packager }}", "codacy_token": "${{ secrets.codacy_token }}", "codecov_token": "${{ secrets.codecov_token }}", "upload-coverage": "${{ inputs.upload-coverage }}" }'

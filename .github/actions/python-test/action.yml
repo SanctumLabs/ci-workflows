@@ -53,14 +53,14 @@ runs:
       run: ${{ inputs.command }}
 
     - name: Upload Test coverage reports
-      if: ${{ inputs.upload-coverage }}
+      if: ${{ inputs.upload-coverage == 'true' }}
       uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
       with:
         token: ${{ inputs.codecov_token }}
         fail_ci_if_error: true
 
     - name: Check for Codacy Token Secret availability
-      if: ${{ inputs.upload-coverage }}
+      if: ${{ inputs.upload-coverage == 'true' }}
       id: codacy-secret-check
       # perform secret check & put boolean result as an output
       shell: bash
@@ -74,7 +74,7 @@ runs:
         fi
 
     - name: Check Inadequate Permissions
-      if: ${{ steps.codacy-secret-check.outputs.available != 'true' && inputs.upload-coverage }}
+      if: ${{ steps.codacy-secret-check.outputs.available != 'true' && inputs.upload-coverage == 'true' }}
       # provide feedback for likely problem, note dependabot cannot access
       # secrets by default. Secondly, this step forces job to exit with a code of 0. This secret may be missing intentionally
       shell: bash
@@ -90,7 +90,7 @@ runs:
         
     - name: Run codacy-coverage-reporter
       shell: bash
-      if: ${{ steps.codacy-secret-check.outputs.available == 'true' && inputs.upload-coverage }}
+      if: ${{ steps.codacy-secret-check.outputs.available == 'true' && inputs.upload-coverage == 'true' }}
       env:
         CODACY_PROJECT_TOKEN: ${{ inputs.codacy_token }}
       run: bash <(curl -Ls https://coverage.codacy.com/get.sh)

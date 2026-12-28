@@ -17,10 +17,12 @@ test.validate: ## Validates CI, e.g. make test.validate
 test.workflows: ## Tests the workflows CI, e.g. make test.workflows
 	@echo "Testing workflows..."
 	ruby test/go_workflow_contract_test.rb
+	ruby test/python_workflow_contract_test.rb
 
 .PHONY: test.validate.workflows
 test.validate.workflows: ## Validates the workflows, e.g. make test.validate.workflows
 	@echo "Validating workflows..."
 	ruby scripts/validate-ci-templates.rb
 	ruby test/go_workflow_contract_test.rb
+	ruby test/python_workflow_contract_test.rb
 	bash tests/test_python_packager_contract.sh
